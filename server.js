@@ -89,6 +89,19 @@ async function autoLogin() {
   return false;
 }
 
+// (16/12) GET na API v1 do SMClick com o token; se expirou, faz login de novo uma vez
+const alertas = require('./alertas.js');
+const ALERTAS_CACHE = { dados: null, em: 0, rodando: null };
+const ALERTAS_MSGS  = new Map();
+async function getJsonV1(target) {
+  let r = await httpsGet(target, { 'Authorization': `Bearer ${BEARER}`, 'Accept': 'application/json' });
+  if (r.status === 401 && await autoLogin()) {
+    r = await httpsGet(target, { 'Authorization': `Bearer ${BEARER}`, 'Accept': 'application/json' });
+  }
+  if (r.status !== 200) throw new Error(`SMClick ${r.status} em ${target.split('?')[0]}`);
+  return JSON.parse(r.body);
+}
+
 // Renovar 30min antes de expirar
 setInterval(async () => {
   if (CREDENTIALS.email && BEARER && Date.now() > tokenExpAt - 30 * 60 * 1000) {
@@ -160,6 +173,27 @@ const server = http.createServer(async (req, res) => {
       try { const p = JSON.parse(Buffer.from(t.split('.')[1], 'base64').toString()); tokenExpAt = p.exp * 1000; } catch(e) {}
     }
     res.writeHead(200, jsonHeaders); res.end(JSON.stringify({ ok: true })); return;
+  }
+
+  // (16/12) Alertas por vendedora: chats aguardando início e clientes sem resposta (horário comercial)
+  if (reqPath === '/alertas') {
+    if (!BEARER && !(await autoLogin())) { res.writeHead(401, jsonHeaders); res.end(JSON.stringify({ __noToken: true })); return; }
+    try {
+      if (!ALERTAS_CACHE.dados || Date.now() - ALERTAS_CACHE.em > 40000) {
+        if (!ALERTAS_CACHE.rodando) {
+          ALERTAS_CACHE.rodando = alertas.coletar(getJsonV1, ALERTAS_MSGS)
+            .then(d => { ALERTAS_CACHE.dados = d; ALERTAS_CACHE.em = Date.now(); })
+            .finally(() => { ALERTAS_CACHE.rodando = null; });
+        }
+        await ALERTAS_CACHE.rodando;
+      }
+      res.writeHead(200, jsonHeaders); res.end(JSON.stringify(ALERTAS_CACHE.dados));
+    } catch (e) {
+      console.error(`[alertas] ${e.message}`);
+      if (ALERTAS_CACHE.dados) { res.writeHead(200, jsonHeaders); res.end(JSON.stringify({ ...ALERTAS_CACHE.dados, __velho: true })); return; }
+      res.writeHead(502, jsonHeaders); res.end(JSON.stringify({ error: e.message }));
+    }
+    return;
   }
 
   if (reqPath === '/status') {
