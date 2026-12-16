@@ -193,6 +193,7 @@ function setVal(id,val){
 }
 
 // ── Alertas por vendedora (16/12) ──
+const OCULTAR=['ednilson'];                  // vendedores que não aparecem no painel (primeiro nome, minúsculo)
 const LIM={espera:[15,30],semResp:[30,60]};   // amarelo, vermelho (minutos em horário comercial)
 function cor(min,lim){return min>=lim[1]?'vm':(min>=lim[0]?'am':'n');}
 function fmt(min){if(min<60)return min+' min';const h=Math.floor(min/60),m=min%60;return h+'h'+String(m).padStart(2,'0');}
@@ -200,7 +201,7 @@ function nome1(n){return String(n||'').trim().split(/\s+/)[0];}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 function renderAlertas(d){
-  const lista=(d&&d.vendedoras||[]).filter(v=>v.espera.n||v.semResp.n);
+  const lista=(d&&d.vendedoras||[]).filter(v=>(v.espera.n||v.semResp.n)&&!OCULTAR.includes(nome1(v.nome).toLowerCase()));
   const grid=document.getElementById('vend-grid');
   if(!lista.length){grid.innerHTML='<div class="vend-vazio">✓ Nenhum cliente esperando</div>';}
   else{
