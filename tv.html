@@ -78,9 +78,14 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 
 /* ── VENDEDORAS ── */
 .vend{background:#111520;border:1px solid #1a2035;border-radius:14px;padding:.8vh 14px 1vh;display:flex;flex-direction:column;gap:.8vh;min-height:0}
-.vend-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.vend-top{display:flex;flex-direction:column;gap:.5vh}
 .vend-title{font-size:clamp(14px,2.8vh,32px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
-.vend-leg{font-size:clamp(11px,1.9vh,22px);color:#8a93b0;font-weight:600}
+.vend-leg{display:flex;flex-wrap:wrap;gap:.4vh 2.2vw;align-items:center;font-size:clamp(12px,2.5vh,28px);color:#c9d0e6;font-weight:700}
+.vend-leg b{color:#fff}
+.vend-leg .ch{display:inline-block;padding:.1vh .7vw;border-radius:8px;border:2px solid;font-weight:800}
+.vend-leg .ch.am{color:#f7c94f;border-color:#f7c94f;background:#f7c94f1a}
+.vend-leg .ch.vm{color:#ff6b6b;border-color:#f75f5f;background:#f75f5f26}
+.vend-leg .cinza{color:#8a93b0;font-weight:600}
 .vend-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:10px;flex:1;min-height:0}
 .vt{border-radius:14px;padding:.6vh 10px;background:#ffffff0d;border:3px solid #ffffff14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;min-width:0;min-height:0}
 .vt.am{border-color:#f7c94f;background:#f7c94f1a}
@@ -153,11 +158,18 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
     </div>
   </div>
 
-  <!-- POR VENDEDORA -->
+  <!-- POR USUÁRIO -->
   <div class="vend">
     <div class="vend-top">
-      <div class="vend-title">Por vendedora</div>
-      <div class="vend-leg">⏳ aguardando iniciar (15/30 min) · 💬 cliente sem resposta (30 min/1 h) · só horário comercial</div>
+      <div class="vend-title">Por usuário</div>
+      <div class="vend-leg">
+        <span>⏳ <b>Novo e não abriu</b></span>
+        <span>💬 <b>Cliente escreveu e está sem resposta</b></span>
+        <span class="cinza">nº de chats · há quanto tempo está o mais antigo</span>
+        <span><span class="ch am">atenção</span> ⏳ 15 min · 💬 30 min</span>
+        <span><span class="ch vm">atrasado</span> ⏳ 30 min · 💬 1 h</span>
+        <span class="cinza">conta só seg. a sex., 8h–17h30</span>
+      </div>
     </div>
     <div class="vend-grid" id="vend-grid"><div class="vend-vazio" style="color:#6b7391">Carregando...</div></div>
   </div>
