@@ -20,8 +20,8 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
   line-height:1;
 }
 
-/* ── 5 CARDS ── */
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;min-height:0}
+/* ── 6 CARDS ── */
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;min-height:0}
 
 .card{
   border-radius:20px;
@@ -39,10 +39,11 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 .card-pj  {border-color:#f7c94f22;background:linear-gradient(160deg,#f7c94f08 0%,#f7c94f02 100%)}
 .card-loja{border-color:#4fc3f722;background:linear-gradient(160deg,#4fc3f708 0%,#4fc3f702 100%)}
 .card-lead{border-color:#1dd6a022;background:linear-gradient(160deg,#1dd6a008 0%,#1dd6a002 100%)}
+.card-pf20{border-color:#c08cff22;background:linear-gradient(160deg,#c08cff08 0%,#c08cff02 100%)}
 .card-tri {border-color:#f2843a22;background:linear-gradient(160deg,#f2843a08 0%,#f2843a02 100%)}
 
 .c-label{
-  font-size:clamp(16px,2.3vw,40px);
+  font-size:clamp(14px,1.9vw,34px);
   font-weight:800;
   letter-spacing:4px;
   text-transform:uppercase;
@@ -50,19 +51,20 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
   line-height:1;
 }
 .c-value{
-  font-size:clamp(80px,14vw,240px);
+  font-size:clamp(70px,12vw,210px);
   font-weight:900;
   line-height:1;
   letter-spacing:-6px;
   text-align:center;
 }
 
-.c-value.d3{font-size:clamp(60px,9.5vw,180px);letter-spacing:-4px}
+.c-value.d3{font-size:clamp(50px,7.8vw,150px);letter-spacing:-4px}
 
 .card-pf   .c-label,.card-pf   .c-value{color:#ffffff}
 .card-pj   .c-label,.card-pj   .c-value{color:#f7c94f}
 .card-loja .c-label,.card-loja .c-value{color:#4fc3f7}
 .card-lead .c-label,.card-lead .c-value{color:#1dd6a0}
+.card-pf20 .c-label,.card-pf20 .c-value{color:#c08cff}
 .card-tri  .c-label,.card-tri  .c-value{color:#f2843a}
 
 /* ── BOTTOM — atendentes ── */
@@ -97,11 +99,15 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
     <h1>Chats Aguardando</h1>
   </div>
 
-  <!-- 5 CARDS -->
+  <!-- 6 CARDS -->
   <div class="cards">
     <div class="card card-pf">
       <div class="c-label">PF</div>
       <div class="c-value" id="w_pf">—</div>
+    </div>
+    <div class="card card-pf20">
+      <div class="c-label">PF &gt; 20 mil</div>
+      <div class="c-value" id="w_pf20">—</div>
     </div>
     <div class="card card-pj">
       <div class="c-label">PJ</div>
@@ -140,6 +146,7 @@ const COLORS   = ['#ffffff'];
 function matchDept(name,key){
   const n=(name||'').trim();
   if(key==='pf')   return n==='Comercial - PF'||n==='Comercial PF';
+  if(key==='pf20') return /^comercial\s*-?\s*pf\s*>\s*20/i.test(n);
   if(key==='pj')   return n==='Comercial - PJ'||n==='Comercial PJ';
   if(key==='loja') return n==='Loja Online'||n==='Loja - Online';
   if(key==='tri')  return n.toLowerCase()==='triagem';
@@ -200,10 +207,11 @@ async function doFetch(){
   const w=await fetchOne('/chats/metrics/','?status=waiting');
   if(w){
     // Departamento sem chat em espera não vem na lista: zera antes para não ficar número velho
-    ['w_pf','w_pj','w_loja','w_tri'].forEach(id=>setVal(id,0));
+    ['w_pf','w_pf20','w_pj','w_loja','w_tri'].forEach(id=>setVal(id,0));
     (w?.data?.department||[]).forEach(item=>{
       const name=item.name,qty=item.quantity??0;
       if(matchDept(name,'pf'))   setVal('w_pf',  qty);
+      if(matchDept(name,'pf20')) setVal('w_pf20', qty);
       if(matchDept(name,'pj'))   setVal('w_pj',  qty);
       if(matchDept(name,'loja')) setVal('w_loja', qty);
       if(matchDept(name,'tri'))  setVal('w_tri',  qty);
