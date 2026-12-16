@@ -21,7 +21,7 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 }
 
 /* ── 6 CARDS ── */
-.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;min-height:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px;min-height:0}
 
 .card{
   border-radius:20px;
@@ -30,8 +30,8 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  padding:24px 16px;
-  gap:20px;
+  padding:6px 16px;
+  gap:2px;
   min-height:0;
 }
 
@@ -43,7 +43,7 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 .card-tri {border-color:#f2843a22;background:linear-gradient(160deg,#f2843a08 0%,#f2843a02 100%)}
 
 .c-label{
-  font-size:clamp(14px,1.9vw,34px);
+  font-size:clamp(16px,4.2vh,48px);
   font-weight:800;
   letter-spacing:4px;
   text-transform:uppercase;
@@ -51,14 +51,14 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
   line-height:1;
 }
 .c-value{
-  font-size:clamp(70px,12vw,210px);
+  font-size:clamp(60px,23vh,260px);
   font-weight:900;
   line-height:1;
   letter-spacing:-6px;
   text-align:center;
 }
 
-.c-value.d3{font-size:clamp(50px,7.8vw,150px);letter-spacing:-4px}
+.c-value.d3{font-size:clamp(60px,23vh,260px);letter-spacing:-4px}
 
 .card-pf   .c-label,.card-pf   .c-value{color:#ffffff}
 .card-pj   .c-label,.card-pj   .c-value{color:#f7c94f}
@@ -69,14 +69,14 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 
 /* ── BOTTOM — atendentes ── */
 .bottom{background:#111520;border:1px solid #1a2035;border-radius:14px;padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
-.bottom-title{font-size:30px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ffffff}
-.bars-h{display:flex;flex-direction:row;gap:8px;align-items:flex-end;height:160px}
+.bottom-title{font-size:clamp(14px,2.8vh,30px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ffffff}
+.bars-h{display:flex;flex-direction:row;gap:8px;align-items:flex-end;height:15vh}
 
 .bar-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;height:100%}
-.bar-num-h{font-size:clamp(30px,3.3vw,45px);font-weight:900;text-align:center;flex-shrink:0}
+.bar-num-h{font-size:clamp(18px,4vh,45px);font-weight:900;text-align:center;flex-shrink:0}
 .bar-track-v{flex:1;background:#ffffff1a;border-radius:4px;overflow:hidden;width:100%;min-height:0}
 .bar-fill-v{width:100%;border-radius:4px;transition:height .6s ease}
-.bar-name-h{font-size:clamp(27px,2.7vw,39px);font-weight:600;color:#ffffff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;flex-shrink:0}
+.bar-name-h{font-size:clamp(16px,3.4vh,39px);font-weight:600;color:#ffffff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;flex-shrink:0}
 
 /* status */
 .pill{position:fixed;top:12px;right:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;z-index:10;display:flex;align-items:center;gap:5px}
@@ -99,7 +99,7 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
     <h1>Chats Aguardando</h1>
   </div>
 
-  <!-- 6 CARDS -->
+  <!-- 6 CARDS (2 fileiras de 3) -->
   <div class="cards">
     <div class="card card-pf">
       <div class="c-label">PF</div>
