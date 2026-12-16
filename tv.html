@@ -7,12 +7,12 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 
-.root{display:grid;grid-template-rows:auto 1fr auto;height:100vh;padding:16px;gap:12px}
+.root{display:grid;grid-template-rows:auto auto 1fr auto;height:100vh;padding:12px 16px;gap:10px}
 
 /* ── TÍTULO TOPO ── */
 .titulo{text-align:center;flex-shrink:0}
 .titulo h1{
-  font-size:clamp(32px,5vw,72px);
+  font-size:clamp(24px,5.5vh,64px);
   font-weight:900;
   letter-spacing:6px;
   text-transform:uppercase;
@@ -43,7 +43,7 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 .card-tri {border-color:#f2843a22;background:linear-gradient(160deg,#f2843a08 0%,#f2843a02 100%)}
 
 .c-label{
-  font-size:clamp(16px,4.2vh,48px);
+  font-size:clamp(14px,3.6vh,42px);
   font-weight:800;
   letter-spacing:4px;
   text-transform:uppercase;
@@ -51,14 +51,14 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
   line-height:1;
 }
 .c-value{
-  font-size:clamp(60px,23vh,260px);
+  font-size:clamp(50px,17vh,200px);
   font-weight:900;
   line-height:1;
   letter-spacing:-6px;
   text-align:center;
 }
 
-.c-value.d3{font-size:clamp(60px,23vh,260px);letter-spacing:-4px}
+.c-value.d3{font-size:clamp(50px,17vh,200px);letter-spacing:-4px}
 
 .card-pf   .c-label,.card-pf   .c-value{color:#ffffff}
 .card-pj   .c-label,.card-pj   .c-value{color:#f7c94f}
@@ -66,6 +66,28 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 .card-lead .c-label,.card-lead .c-value{color:#1dd6a0}
 .card-pf20 .c-label,.card-pf20 .c-value{color:#c08cff}
 .card-tri  .c-label,.card-tri  .c-value{color:#f2843a}
+
+/* ── FAIXA VERMELHA (quem passou do limite) ── */
+.faixa{display:none;background:#d32f2f;color:#fff;border-radius:12px;padding:.6vh 16px;font-weight:800;font-size:clamp(16px,3.4vh,38px);white-space:nowrap;overflow:hidden;position:relative}
+.faixa.on{display:block;animation:pisca 1.6s ease-in-out infinite}
+.faixa span{display:inline-block}
+.faixa.rola span{padding-left:100%;animation:rola var(--dur,30s) linear infinite}
+@keyframes rola{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes pisca{0%,100%{background:#d32f2f}50%{background:#b71c1c}}
+
+/* ── VENDEDORAS ── */
+.vend{background:#111520;border:1px solid #1a2035;border-radius:14px;padding:.8vh 14px 1vh;display:flex;flex-direction:column;gap:.6vh}
+.vend-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.vend-title{font-size:clamp(14px,2.6vh,30px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.vend-leg{font-size:clamp(11px,1.9vh,22px);color:#8a93b0;font-weight:600}
+.vend-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.vt{border-radius:10px;padding:.5vh 10px;background:#ffffff0d;border:2px solid #ffffff14;display:flex;flex-direction:column;align-items:center;min-width:0}
+.vt.am{border-color:#f7c94f;background:#f7c94f1a}
+.vt.vm{border-color:#f75f5f;background:#f75f5f26}
+.vt-nome{font-size:clamp(14px,3vh,34px);font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vt-lin{display:flex;gap:14px;font-size:clamp(13px,2.7vh,30px);font-weight:800;white-space:nowrap}
+.vt-lin .ok{color:#6b7391}.vt-lin .n{color:#fff}.vt-lin .am{color:#f7c94f}.vt-lin .vm{color:#ff6b6b}
+.vend-vazio{font-size:clamp(14px,2.8vh,30px);color:#1dd6a0;font-weight:700;padding:.5vh 0}
 
 /* ── BOTTOM — atendentes ── */
 .bottom{background:#111520;border:1px solid #1a2035;border-radius:14px;padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
@@ -79,7 +101,7 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 .bar-name-h{font-size:clamp(16px,3.4vh,39px);font-weight:600;color:#ffffff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;flex-shrink:0}
 
 /* status */
-.pill{position:fixed;top:12px;right:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;z-index:10;display:flex;align-items:center;gap:5px}
+.pill{position:fixed;bottom:4px;right:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;z-index:10;display:flex;align-items:center;gap:5px}
 .pl{background:rgba(29,214,160,.12);color:#1dd6a0}
 .pe{background:rgba(247,95,95,.12);color:#f75f5f}
 .ps{background:rgba(79,142,247,.12);color:#4f8ef7}
@@ -93,6 +115,9 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 <div class="pill pd" id="sp"><span class="dot"></span><span id="st">Conectando...</span></div>
 
 <div class="root">
+
+  <!-- FAIXA: quem passou do vermelho -->
+  <div class="faixa" id="faixa"><span id="faixa-txt"></span></div>
 
   <!-- TÍTULO -->
   <div class="titulo">
@@ -127,12 +152,13 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
     </div>
   </div>
 
-  <!-- ATENDENTES -->
-  <div class="bottom">
-    <div class="bottom-title">Atendimentos em espera</div>
-    <div class="bars-h" id="bars-h">
-      <div style="color:#2a3255;font-size:12px">Aguardando...</div>
+  <!-- POR VENDEDORA -->
+  <div class="vend">
+    <div class="vend-top">
+      <div class="vend-title">Por vendedora</div>
+      <div class="vend-leg">⏳ aguardando iniciar (15/30 min) · 💬 cliente sem resposta (30 min/1 h) · só horário comercial</div>
     </div>
+    <div class="vend-grid" id="vend-grid"><div class="vend-vazio" style="color:#6b7391">Carregando...</div></div>
   </div>
 
 </div>
@@ -165,22 +191,47 @@ function setVal(id,val){
   el.classList.toggle('d3',String(val).length>=3);
 }
 
-function renderBarsH(list){
-  if(!list||!list.length)return;
-  const sorted=list.sort((a,b)=>b.count-a.count).slice(0,14);
-  const max=sorted[0].count||1;
-  document.getElementById('bars-h').innerHTML=sorted.map((a,i)=>{
-    const col=COLORS[i%COLORS.length];
-    const pct=Math.round((a.count/max)*100);
-    const nome=a.name.split(' ')[0];
-    return `<div class="bar-col">
-      <div class="bar-num-h" style="color:${col}">${a.count}</div>
-      <div class="bar-track-v">
-        <div class="bar-fill-v" style="height:${pct}%;background:${col}"></div>
-      </div>
-      <div class="bar-name-h">${nome}</div>
-    </div>`;
-  }).join('');
+// ── Alertas por vendedora (16/12) ──
+const LIM={espera:[15,30],semResp:[30,60]};   // amarelo, vermelho (minutos em horário comercial)
+function cor(min,lim){return min>=lim[1]?'vm':(min>=lim[0]?'am':'n');}
+function fmt(min){if(min<60)return min+' min';const h=Math.floor(min/60),m=min%60;return h+'h'+String(m).padStart(2,'0');}
+function nome1(n){return String(n||'').trim().split(/\s+/)[0];}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function renderAlertas(d){
+  const lista=(d&&d.vendedoras||[]).filter(v=>v.espera.n||v.semResp.n);
+  const grid=document.getElementById('vend-grid');
+  if(!lista.length){grid.innerHTML='<div class="vend-vazio">✓ Nenhum cliente esperando</div>';}
+  else{
+    grid.innerHTML=lista.slice(0,10).map(v=>{
+      const ce=v.espera.n?cor(v.espera.max,LIM.espera):'ok', cr=v.semResp.n?cor(v.semResp.max,LIM.semResp):'ok';
+      const pior=(ce==='vm'||cr==='vm')?'vm':((ce==='am'||cr==='am')?'am':'');
+      const e=v.espera.n?`<span class="${ce}">⏳ ${v.espera.n} · ${fmt(v.espera.max)}</span>`:'<span class="ok">⏳ 0</span>';
+      const r=v.semResp.n?`<span class="${cr}">💬 ${v.semResp.n} · ${fmt(v.semResp.max)}</span>`:'<span class="ok">💬 0</span>';
+      return `<div class="vt ${pior}"><div class="vt-nome">${esc(nome1(v.nome))}</div><div class="vt-lin">${e}</div><div class="vt-lin">${r}</div></div>`;
+    }).join('');
+  }
+  // Faixa: o pior caso de cada vendedora que passou do vermelho
+  const itens=[];
+  lista.forEach(v=>{
+    const re=v.espera.n&&v.espera.max>=LIM.espera[1], rr=v.semResp.n&&v.semResp.max>=LIM.semResp[1];
+    if(!re&&!rr)return;
+    const usaResp=rr&&(!re||v.semResp.max/LIM.semResp[1]>=v.espera.max/LIM.espera[1]);
+    itens.push(usaResp?`${nome1(v.nome)}: cliente sem resposta há ${fmt(v.semResp.max)}`:`${nome1(v.nome)}: chat aguardando há ${fmt(v.espera.max)}`);
+  });
+  const fx=document.getElementById('faixa'),tx=document.getElementById('faixa-txt');
+  if(!itens.length){fx.className='faixa';tx.textContent='';return;}
+  tx.textContent='🔴 '+itens.join('   ·   ');
+  fx.className='faixa on';
+  requestAnimationFrame(()=>{ if(tx.scrollWidth>fx.clientWidth-32){fx.style.setProperty('--dur',Math.max(15,Math.round(tx.textContent.length/6))+'s');fx.className='faixa on rola';} });
+}
+
+async function fetchAlertas(){
+  try{
+    const r=await fetch(BASE+'/alertas');
+    if(!r.ok)return;
+    renderAlertas(await r.json());
+  }catch(e){}
 }
 
 async function fetchOne(path,qs=''){
@@ -217,8 +268,6 @@ async function doFetch(){
       if(matchDept(name,'tri'))  setVal('w_tri',  qty);
     });
 
-    const atts=w?.data?.attendant||[];
-    if(atts.length) renderBarsH(atts.map(x=>({name:x.name,count:x.quantity??0})));
   }
 
   if(ov||w) setSt('live','Ao vivo');
@@ -226,7 +275,7 @@ async function doFetch(){
 }
 
 let timer=null;
-function startAuto(){if(timer)clearInterval(timer);doFetch();timer=setInterval(doFetch,INTERVAL*1000);}
+function startAuto(){if(timer)clearInterval(timer);doFetch();fetchAlertas();timer=setInterval(()=>{doFetch();fetchAlertas();},INTERVAL*1000);}
 window.addEventListener('DOMContentLoaded',()=>startAuto());
 </script>
 </body>
