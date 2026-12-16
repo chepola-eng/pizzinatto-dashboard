@@ -92,6 +92,19 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
 .ch{display:inline-block;padding:.1vh .6vw;border-radius:8px;border:2px solid;font-weight:800;font-size:clamp(11px,2.1vh,24px);white-space:nowrap}
 .ch.am{color:#f7c94f;border-color:#f7c94f;background:#f7c94f1a}
 .ch.vm{color:#ff6b6b;border-color:#f75f5f;background:#f75f5f26}
+.vt-leg{border-radius:14px;padding:.8vh .8vw;background:#ffffff06;border:2px dashed #ffffff22;display:flex;flex-direction:column;justify-content:center;gap:.8vh;min-width:0;min-height:0}
+.vt-leg .vend-leg{grid-template-columns:1fr}
+.vt-leg.larga .vend-leg{grid-template-columns:1fr 1fr}
+.vt-leg .lg{flex-wrap:wrap;gap:.4vh .8vw}
+.vt-leg .lg-cores{flex-direction:row;flex-wrap:wrap;align-items:center}
+.vt-leg .vend-nota{font-size:clamp(10px,1.8vh,20px)}
+.lc{display:flex;flex-direction:column;justify-content:center;gap:1.1vh;height:100%}
+.lc-b{display:flex;flex-direction:column;gap:.3vh}
+.lc-t{font-size:clamp(12px,2.6vh,30px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.lc-s{font-size:clamp(10px,2vh,22px);color:#c9d0e6;font-weight:600}
+.lc-c{display:flex;gap:.4vw;flex-wrap:wrap}
+.lc .ch{font-size:clamp(10px,1.9vh,21px)}
+.lc-n{font-size:clamp(9px,1.7vh,19px);color:#8a93b0;font-weight:600;line-height:1.25}
 .vend-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:10px;flex:1;min-height:0}
 .vt{border-radius:14px;padding:.6vh 10px;background:#ffffff0d;border:3px solid #ffffff14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;min-width:0;min-height:0}
 .vt.am{border-color:#f7c94f;background:#f7c94f1a}
@@ -169,9 +182,9 @@ html,body{height:100vh;overflow:hidden;background:#080b12;font-family:'Inter',sy
     <div class="vend-top">
       <div class="vend-head">
         <div class="vend-title">Por usuário</div>
-        <div class="vend-nota">em cada linha: nº de chats · tempo do mais antigo · conta só seg. a sex., 8h–17h30</div>
+        <div class="vend-nota" id="nota-top">em cada linha: nº de chats · tempo do mais antigo · conta só seg. a sex., 8h–17h30</div>
       </div>
-      <div class="vend-leg">
+      <div class="vend-leg" id="leg-top">
         <div class="lg">
           <div class="lg-ic">⏳</div>
           <div class="lg-tx"><div class="lg-tit">Chats novos</div><div class="lg-sub">caiu para o usuário e ainda não abriu</div></div>
@@ -228,7 +241,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function renderAlertas(d){
   const lista=(d&&d.vendedoras||[]).filter(v=>(v.espera.n||v.semResp.n)&&!OCULTAR.includes(nome1(v.nome).toLowerCase()));
   const grid=document.getElementById('vend-grid');
-  if(!lista.length){grid.innerHTML='<div class="vend-vazio">✓ Nenhum cliente esperando</div>';}
+  if(!lista.length){grid.innerHTML='<div class="vend-vazio" style="grid-column:span 3">✓ Nenhum cliente esperando</div>';}
   else{
     grid.innerHTML=lista.slice(0,10).map(v=>{
       const ce=v.espera.n?cor(v.espera.max,LIM.espera):'ok', cr=v.semResp.n?cor(v.semResp.max,LIM.semResp):'ok';
@@ -238,6 +251,20 @@ function renderAlertas(d){
       return `<div class="vt ${pior}"><div class="vt-nome">${esc(nome1(v.nome))}</div><div class="vt-lin">${e}</div><div class="vt-lin">${r}</div></div>`;
     }).join('');
   }
+  // Legenda: no canto de baixo à direita enquanto sobra espaço; com a grade cheia, volta para cima
+  const usados=lista.length?Math.min(lista.length,10):3, livres=(10-usados)%5||(usados<=5?5:0);
+  const top=document.getElementById('leg-top'),nota=document.getElementById('nota-top');
+  if(usados<10&&livres>0){
+    top.style.display='none';nota.style.display='none';
+    const dentro=livres>=2
+      ?`<div class="vend-leg">${top.innerHTML}</div><div class="vend-nota">${nota.innerHTML}</div>`
+      :`<div class="lc">
+          <div class="lc-b"><div class="lc-t">⏳ Chats novos</div><div class="lc-s">caiu e ainda não abriu</div><div class="lc-c"><span class="ch am">15 min</span><span class="ch vm">30 min</span></div></div>
+          <div class="lc-b"><div class="lc-t">💬 Em andamento</div><div class="lc-s">cliente sem resposta</div><div class="lc-c"><span class="ch am">30 min</span><span class="ch vm">1 h</span></div></div>
+          <div class="lc-n">nº de chats · tempo do mais antigo<br>só seg.–sex., 8h–17h30</div>
+        </div>`;
+    grid.insertAdjacentHTML('beforeend',`<div class="vt-leg${livres>=2?' larga':''}" style="grid-column:span ${livres}">${dentro}</div>`);
+  }else{top.style.display='';nota.style.display='';}
   // Faixa: o pior caso de cada vendedora que passou do vermelho
   const itens=[];
   lista.forEach(v=>{
